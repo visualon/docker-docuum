@@ -2,7 +2,7 @@
   "plugins": [
     "@semantic-release/commit-analyzer",
     "@semantic-release/release-notes-generator",
-    "./bin/semantic-release-plugin.js",
+    "./tools/semantic-release-plugin.js",
     [
       "@semantic-release/github",
       {

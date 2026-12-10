@@ -148,13 +148,6 @@ jobs:
       - name: Log into registry
         run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.repository_owner }} --password-stdin
 
-      - name: Build the Docker multiarch manifest
-        run: pnpm build --release latest --sha ${{ env.SHA }}
-
-      - name: Publish the Docker multiarch manifest
-        if: env.DRY_RUN != 'true'
-        run: pnpm push --release latest --sha ${{ env.SHA }}
-
       - name: semantic-release
         run: pnpm semantic-release --dry-run ${{ env.DRY_RUN }} --ci ${{ env.DRY_RUN != 'true' }}
         env:

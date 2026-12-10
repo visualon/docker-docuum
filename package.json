@@ -17,21 +17,16 @@
   ],
   "type": "module",
   "scripts": {
-    "build": "run-s 'release:prepare {@}' --",
     "lint": "prettier -c -u '**/*.*'",
     "lint-fix": "prettier -w -u '**/*.*'",
-    "prepare": "husky",
-    "push": "run-s 'release:publish {@}' --",
-    "release:prepare": "node bin/prepare-release.js",
-    "release:publish": "node bin/publish-release.js"
+    "prepare": "husky"
   },
   "devDependencies": {
     "@types/node": "22.20.4",
-    "commander": "15.0.0",
     "conventional-changelog-conventionalcommits": "9.3.1",
+    "execa": "9.6.1",
     "husky": "9.1.7",
     "lint-staged": "17.5.1",
-    "npm-run-all2": "9.0.3",
     "prettier": "3.9.9",
     "prettier-plugin-packagejson": "3.0.2",
     "semantic-release": "25.0.9",
