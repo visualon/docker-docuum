@@ -12,11 +12,12 @@ const cache = process.env.CACHE_IMAGE;
 const targets = ['linux', 'windows-2022', 'windows-2025'];
 
 /**
- * The tested per-platform images of a commit, as pushed by `docker buildx bake`.
+ * The tested per-platform image of a commit, as pushed by `docker buildx bake`.
+ * @param {string} target
  * @param {string} sha
  */
-function sources(sha) {
-  return targets.map((t) => `${cache}-${t}-${sha}`).join(' ');
+function source(target, sha) {
+  return `${cache}-${target}-${sha}`;
 }
 
-export { opts, image, sources };
+export { opts, image, source, targets };

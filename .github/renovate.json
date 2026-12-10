@@ -29,6 +29,12 @@
       "matchUpdateTypes": ["major", "minor"],
       "semanticCommitType": "feat",
       "additionalBranchPrefix": "deps-"
+    },
+    {
+      "description": "busybox-w32 has no semver, every tag is a major update: release and automerge it as a fix",
+      "matchPackageNames": ["busybox-w32", "rmyorston/busybox-w32"],
+      "semanticCommitType": "fix",
+      "automerge": true
     }
   ]
 }

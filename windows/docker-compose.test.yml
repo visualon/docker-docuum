@@ -1,8 +1,9 @@
 services:
   sut:
     image: '${IMAGE}'
-    entrypoint: cmd /c
-    command: /bin/docuum --version && /bin/docker info && /bin/busybox sh /bin/docker-prune.sh --once && /bin/busybox sleep 1
+    # list form, so compose passes the script to busybox sh as one argument
+    entrypoint: ['/bin/busybox', 'sh', '-c']
+    command: ['docuum --version && docker info && sh /bin/docker-prune.sh --once && sleep 1']
     volumes:
       - source: '\\.\pipe\docker_engine'
         target: '\\.\pipe\docker_engine'
