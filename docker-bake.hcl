@@ -1,60 +1,31 @@
 variable "OWNER" {
   default = "visualon"
 }
+
 variable "FILE" {
-  default = "docuum"
-}
-variable "TAG" {
-  default = "latest"
+  default = "docker-cleanup"
 }
 
-variable "VERSION" {
-  default = ""
+// commit sha, makes the test images of concurrent builds unique
+variable "SHA" {
+  default = "local"
 }
 
 group "default" {
-  targets = ["build_ghcr", "build_docker"]
+  targets = ["build"]
 }
 
-group "build" {
-  targets = ["build_ghcr", "build_docker", "push_ghcr"]
-}
-
-group "push" {
-  targets = ["push_ghcr"]
-}
-
-group "test" {
-  targets = ["build_docker"]
-}
-
-target "settings" {
-  context    = "./linux"
-  inherits   = ["settings"]
-  cache-from = ["type=registry,ref=ghcr.io/${OWNER}/cache:${FILE}-${TAG}"]
-}
-
-target "build_ghcr" {
-  inherits = ["settings"]
-  output   = ["type=registry"]
-  tags     = ["ghcr.io/${OWNER}/cache:${FILE}-${TAG}"]
-  cache-to = ["type=inline,mode=max"]
-}
-
-target "build_docker" {
-  inherits = ["settings"]
-  output   = ["type=docker"]
-  tags = [
-    "ghcr.io/${OWNER}/${FILE}:${TAG}",
-    notequal("", VERSION) ? "ghcr.io/${OWNER}/${FILE}:${VERSION}-${TAG}" : ""
-  ]
-}
-
-target "push_ghcr" {
-  inherits = ["settings"]
-  output   = ["type=registry"]
-  tags = [
-    "ghcr.io/${OWNER}/${FILE}:${TAG}",
-    notequal("", VERSION) ? "ghcr.io/${OWNER}/${FILE}:${VERSION}-${TAG}" : ""
-  ]
+// builds all images on linux and pushes them to the cache repository for testing
+target "build" {
+  name   = "build-${tgt}"
+  matrix = {
+    tgt = ["linux", "windows-2022", "windows-2025"]
+  }
+  context    = "."
+  target     = tgt
+  platforms  = [tgt == "linux" ? "linux/amd64" : "windows/amd64"]
+  tags       = ["ghcr.io/${OWNER}/cache:${FILE}-${tgt}-${SHA}", "ghcr.io/${OWNER}/cache:${FILE}-${tgt}"]
+  cache-from = ["type=registry,ref=ghcr.io/${OWNER}/cache:${FILE}-${tgt}"]
+  cache-to   = ["type=inline"]
+  output     = ["type=registry"]
 }

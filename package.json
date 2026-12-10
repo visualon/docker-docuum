@@ -1,0 +1,48 @@
+{
+  "name": "docker-cleanup",
+  "version": "0.0.0-PLACEHOLDER",
+  "private": true,
+  "homepage": "https://github.com/visualon/docker-cleanup#readme",
+  "bugs": {
+    "url": "https://github.com/visualon/docker-cleanup/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/visualon/docker-cleanup.git"
+  },
+  "license": "MIT",
+  "author": "VisualOn GmbH <code@visualon.de>",
+  "contributors": [
+    "Michael Kriese <michael.kriese@visualon.de>"
+  ],
+  "type": "module",
+  "scripts": {
+    "build": "run-s 'release:prepare {@}' --",
+    "lint": "prettier -c -u '**/*.*'",
+    "lint-fix": "prettier -w -u '**/*.*'",
+    "prepare": "husky",
+    "push": "run-s 'release:publish {@}' --",
+    "release:prepare": "node bin/prepare-release.js",
+    "release:publish": "node bin/publish-release.js"
+  },
+  "devDependencies": {
+    "@semantic-release/exec": "7.1.0",
+    "@types/node": "22.20.4",
+    "@types/shelljs": "0.10.0",
+    "commander": "15.0.0",
+    "conventional-changelog-conventionalcommits": "9.3.1",
+    "husky": "9.1.7",
+    "lint-staged": "17.5.1",
+    "npm-run-all2": "9.0.3",
+    "prettier": "3.9.9",
+    "prettier-plugin-packagejson": "3.0.2",
+    "semantic-release": "25.0.9",
+    "shelljs": "0.10.0",
+    "typescript": "6.0.3"
+  },
+  "packageManager": "pnpm@11.27.1",
+  "engines": {
+    "node": "^22.11.0 || >=24.11.0",
+    "pnpm": "^11.0.0"
+  }
+}
