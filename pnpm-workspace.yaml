@@ -1,0 +1,5 @@
+savePrefix: ''
+
+# pnpm run settings
+# https://pnpm.io/settings#shellemulator
+shellEmulator: true

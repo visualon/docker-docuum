@@ -1,26 +1,13 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": [
-    "visualon/renovate-config",
-    "visualon/renovate-config:automergePatch",
-    ":automergeMinor"
-  ],
-  "labels": [
-    "deps"
-  ],
+  "extends": ["visualon/renovate-config", "visualon/renovate-config:automergePatch", ":automergeMinor"],
+  "labels": ["deps"],
   "digest": {
-    "extends": [
-      "schedule:daily"
-    ]
+    "extends": ["schedule:daily"]
   },
   "packageRules": [
     {
-      "matchPackageNames": [
-        "docuum",
-        "stepchowfun/docuum",
-        "docker",
-        "moby/moby"
-      ],
+      "matchPackageNames": ["docuum", "stepchowfun/docuum", "docker", "moby/moby"],
       "extractVersion": "^v(?<version>\\d+\\.\\d+\\.\\d+)$"
     },
     {
@@ -28,6 +15,40 @@
       "matchDatasources": ["docker"],
       "matchUpdateTypes": ["digest"],
       "groupName": "docker-digests"
+    },
+    {
+      "description": "Trigger fix release for deps updates",
+      "matchFileNames": ["Dockerfile"],
+      "matchUpdateTypes": ["patch", "digest"],
+      "semanticCommitType": "fix",
+      "additionalBranchPrefix": "deps-"
+    },
+    {
+      "description": "Trigger feat release for deps minor updates",
+      "matchFileNames": ["Dockerfile"],
+      "matchUpdateTypes": ["minor"],
+      "semanticCommitType": "feat",
+      "additionalBranchPrefix": "deps-"
+    },
+    {
+      "description": "Trigger major release for deps major updates",
+      "matchFileNames": ["Dockerfile"],
+      "matchPackageNames": ["!busybox-w32", "!rmyorston/busybox-w32"],
+      "matchUpdateTypes": ["major"],
+      "commitMessagePrefix": "feat(deps)!:",
+      "additionalBranchPrefix": "deps-"
+    },
+    {
+      "description": "Each nanoserver LTSC tag is its own image target, never bump it",
+      "matchDepNames": ["mcr.microsoft.com/windows/nanoserver"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    },
+    {
+      "description": "busybox-w32 has no semver, every tag is a major update: release and automerge it as a fix",
+      "matchPackageNames": ["busybox-w32", "rmyorston/busybox-w32"],
+      "semanticCommitType": "fix",
+      "automerge": true
     }
   ]
 }
