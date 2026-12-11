@@ -77,7 +77,7 @@ COPY --from=build-linux /build/ /bin/
 #=================
 # windows
 #=================
-FROM --platform=windows/amd64 mcr.microsoft.com/windows/nanoserver:ltsc2022@sha256:73dc8a32859883de357aec9c36847b5b07bb22bb60d4c9cca7d240f9d733fc97 AS windows-2022
+FROM --platform=windows/amd64 mcr.microsoft.com/windows/nanoserver:ltsc2022@sha256:c977d4012a88237627951f917efb2e2f4098c952dd9d86b3423838bfa16e279b AS windows-2022
 
 USER ContainerAdministrator
 
@@ -93,7 +93,7 @@ ENTRYPOINT ["/bin/docuum"]
 COPY --from=build-windows /build/ /bin/
 
 
-FROM --platform=windows/amd64 mcr.microsoft.com/windows/nanoserver:ltsc2025@sha256:4a74d1ce2c95d2236e84c79295fd473e68b5899d8b465d940aa145e7fc63526c AS windows-2025
+FROM --platform=windows/amd64 mcr.microsoft.com/windows/nanoserver:ltsc2025@sha256:f29bdbc2a50e7c954c5514c24f94016446cf161906444cc007a1e0973ceb8065 AS windows-2025
 
 USER ContainerAdministrator
 
